@@ -1,12 +1,15 @@
 """Model registry and loading for the supported PyTorch models."""
 
+from __future__ import annotations
+
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
-import torch
-from torch import nn
+if TYPE_CHECKING:
+    import torch
+    from torch import nn
 
 from edgeopt.exceptions import ModelLoadError
 
@@ -86,9 +89,10 @@ def load_model(name: str) -> tuple[ModelSpec, nn.Module]:
     logger.info("Loaded %s (%.1fM parameters)", spec.name, n_params / 1e6)
     return spec, model
 
-
 def example_inputs(spec: ModelSpec) -> tuple[torch.Tensor, ...]:
     """Dummy inputs used for ONNX tracing and smoke tests."""
+    import torch
+
     if spec.task == "vision":
         return (torch.randn(1, 3, 224, 224),)
     return (

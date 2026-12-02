@@ -26,6 +26,10 @@ dev = [
     "pytest-cov>=5.0",
     "mypy>=1.10",
     "ruff>=0.5",
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27",
 ]
 [project.scripts]
 edgeopt = "edgeopt.cli:main"

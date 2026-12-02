@@ -35,3 +35,15 @@ class InferenceError(EdgeOptError):
 
 class BenchmarkError(EdgeOptError):
     """A benchmark measurement or evaluation failed."""
+
+
+class NotFoundError(EdgeOptError):
+    """A requested model or variant does not exist."""
+
+
+class InputError(EdgeOptError):
+    """The caller supplied an invalid input."""
+
+
+class PayloadTooLargeError(InputError):
+    """The caller's input exceeds the configured size limit."""
