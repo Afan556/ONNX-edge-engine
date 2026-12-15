@@ -11,16 +11,21 @@ requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",
     "pillow>=10.0",
-    "torch>=2.5",
-    "torchvision>=0.20",
-    "transformers>=4.41",
-    "datasets>=2.19",
     "onnx>=1.16",
     "onnxruntime>=1.18",
     "psutil>=5.9",
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "transformers>=4.41",
 ]
 
 [project.optional-dependencies]
+build = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "datasets>=2.19",
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",
