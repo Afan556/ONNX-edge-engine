@@ -1,5 +1,6 @@
 # onnx-edge-engine
 
+![CI](https://github.com/Afan556/ONNX-edge-engine/actions/workflows/ci.yml/badge.svg)
 
 A CLI and REST microservice that converts PyTorch models to ONNX, applies graph optimization and INT8 quantization, and **benchmarks every variant** on latency (p50/p95/p99), peak RAM, and accuracy against an fp32 baseline.
 
