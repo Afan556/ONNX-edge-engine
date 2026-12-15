@@ -89,6 +89,7 @@ def load_model(name: str) -> tuple[ModelSpec, nn.Module]:
     logger.info("Loaded %s (%.1fM parameters)", spec.name, n_params / 1e6)
     return spec, model
 
+
 def example_inputs(spec: ModelSpec) -> tuple[torch.Tensor, ...]:
     """Dummy inputs used for ONNX tracing and smoke tests."""
     import torch
